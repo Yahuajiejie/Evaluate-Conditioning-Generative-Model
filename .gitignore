@@ -1,0 +1,158 @@
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Build / packaging
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+ENV/
+.pipenv/
+
+# Package manager
+Pipfile.lock
+.poetry/
+poetry.lock
+
+
+# ============================================================
+# Jupyter Notebook
+# ============================================================
+
+.ipynb_checkpoints/
+nbconvert_execute*.ipynb
+
+
+# ============================================================
+# R
+# ============================================================
+
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+
+# ============================================================
+# Bioinformatics data
+# ============================================================
+
+# Sequencing data
+*.fastq
+*.fq
+*.fastq.gz
+*.fq.gz
+
+# Alignment data
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+
+# Variant data
+*.vcf
+*.vcf.gz
+*.csi
+*.tbi
+
+# Reference sequences
+*.fasta
+*.fa
+*.fna
+
+# Genome annotation / intervals
+*.gtf
+*.gff
+*.gff3
+*.bed
+*.bw
+*.bigWig
+
+# Large scientific data / model artifacts
+*.h5ad
+*.h5
+*.zarr
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.npy
+*.npz
+
+
+# ============================================================
+# Temporary files and logs
+# ============================================================
+
+*.tmp
+*.temp
+*.log
+*.out
+*.err
+
+tmp/
+temp/
+
+
+# ============================================================
+# Editors and IDEs
+# ============================================================
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+*.prj
+
+
+# ============================================================
+# Operating system
+# ============================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ============================================================
+# LaTeX
+# ============================================================
+
+*.aux
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+_build/
+
+
+# ============================================================
+# Project-specific
+# ============================================================
+
+discussion/
+refs/
+agents/
