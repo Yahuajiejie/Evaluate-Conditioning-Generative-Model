@@ -1,0 +1,85 @@
+{
+  "source_slug": "pacesa_2025_bindcraft",
+  "work_id": "10.1038/s41586-025-09429-6",
+  "release_id": "nature_v3",
+  "title": "One-shot design of functional protein binders with BindCraft",
+  "model": "BindCraft",
+  "publication_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/",
+  "data_url": "https://zenodo.org/records/15277801",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "target-specific input and hotspot transcription",
+    "exact score to model version mapping",
+    "unselected designs and failed runs"
+  ],
+  "estimated_bytes": 23085453,
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "files": {
+    "zenodo_15277801_DesignModels.zip": {
+      "url": "https://zenodo.org/api/records/15277801/files/DesignModels.zip/content",
+      "bytes": 14452967,
+      "sha256": "47f15886ab3a698cd918a5d8621a0f1f8ca6036b2b7602940d31c3ca45e2a0a2",
+      "kind": "author_predicted_structures_latest"
+    },
+    "41586_2025_9429_MOESM1_ESM.pdf": {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09429-6/MediaObjects/41586_2025_9429_MOESM1_ESM.pdf",
+      "bytes": 8349078,
+      "sha256": "faf09b8749f1d1785ab46beb917ad4d44b122904e4678c3a748f8dd4a600b2cd",
+      "kind": "supplementary_information"
+    },
+    "41586_2025_9429_MOESM4_ESM.csv": {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09429-6/MediaObjects/41586_2025_9429_MOESM4_ESM.csv",
+      "bytes": 283408,
+      "sha256": "c87fd6cd0a54fe57d840938be07449394abbd55318494c8cc0292b6417c16b4f",
+      "kind": "supplementary_data_1"
+    }
+  },
+  "license": {
+    "zenodo": "CC-BY-4.0",
+    "supplements": null
+  },
+  "citation": "Pacesa et al., Nature 646, 483–492 (2025)",
+  "evidence": [
+    "Methods, BindCraft design protocol and Supplementary Table 1",
+    "Data availability",
+    "Supplementary Data 1",
+    "discussion/background BindCraft archive download_manifest.json"
+  ],
+  "fields": {
+    "target": "Target",
+    "design": "DesignName",
+    "parent": "Trajectory",
+    "binder": "Sequence",
+    "experiment": [
+      "Binding",
+      "Affinity_nM"
+    ],
+    "scores": [
+      "i_pTM",
+      "pLDDT",
+      "i_pAE"
+    ]
+  },
+  "linkage": "Unique exact binder chain sequence across v3, check normalized target against PDB basename prefix. Scores at design level only.",
+  "search": [
+    {
+      "channel": "web",
+      "queries": [
+        "site:zenodo.org bindcraft all trajectories binder design GFP scores rejected binders data",
+        "\"One-shot design\" \"BindCraft\" \"PDB\" \"Der f\" site:pmc.ncbi.nlm.nih.gov Pacesa"
+      ],
+      "page": 1
+    }
+  ],
+  "reference_pdb": {
+    "IFNAR2": "2LAG",
+    "CD45": "5FMV",
+    "BBF-14": "9HAG",
+    "DerF7": "3UV1",
+    "DerF21": "5YNY",
+    "CbAgo": "6QZK",
+    "HER2": "1N8Z",
+    "SpCas9": "4ZT0"
+  }
+}
