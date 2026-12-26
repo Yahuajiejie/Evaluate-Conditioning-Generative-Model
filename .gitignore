@@ -153,6 +153,7 @@ _build/
 # Project-specific
 # ============================================================
 
+/data/
 discussion/
 refs/
 agents/

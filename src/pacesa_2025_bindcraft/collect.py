@@ -6,6 +6,7 @@ from pathlib import Path
 S = json.loads(Path(__file__).with_name('source.json').read_text())
 AA = dict(zip("ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL".split(), "ARNDCQEGHILKMFPSTWYV"))
 KEY = [S['source_slug'], S['release_id']]
+DEFAULT_ROOT = Path(__file__).resolve().parents[2] / 'data'
 
 
 def norm(s):
@@ -27,8 +28,6 @@ def fetch(path, meta):
     staged = os.environ.get('BINDCRAFT_ARCHIVE')
     if staged:
         source = Path(staged).resolve(strict=True)
-        if Path(os.environ['BINDER_MOUNT']).resolve() not in source.parents:
-            raise ValueError('Staged zip must be on cluster mount')
         folder = 'archives' if path.suffix=='.zip' else 'supplementary'
         with zipfile.ZipFile(source) as z:
             member = z.getinfo(f'bindcraft2025/{folder}/{path.name}')
@@ -39,6 +38,8 @@ def fetch(path, meta):
             raise ValueError(f'Checksum failed: {path.name}')
         part.replace(path)
         return
+    if not shutil.which('curl'):
+        sys.exit(f'Missing curl for downloading {path.name}. Install curl or set BINDCRAFT_ARCHIVE.')
     for resume in [True, False]:
         args = ['curl','-q','-fLsS','--proto','=https','--retry','4','--limit-rate','3M',
                 '--max-filesize',str(meta['bytes']),'-o',str(part)]
@@ -83,7 +84,8 @@ def process(rows, archive, pdftext, dest):
                      hotspot_residues=None, hotspot_status='unverified', length_range=None,
                      table_1_candidates=evidence(pdftext,t)) for t in targets]
     save(inp/'input.json',settings)
-    (inp/'supplement.txt').write_text(pdftext,encoding='utf8')
+    if pdftext:
+        (inp/'supplement.txt').write_text(pdftext,encoding='utf8')
     save(dest/'config.json',dict(model='BindCraft', stages=['AF2 hallucination','MPNN_sol','AF2 reprediction','Rosetta FastRelax'],
          source='Nature Methods, Supplementary Table 1', target_settings='input/input.json',
          run_config=None, generated_count=None, stage='published selected designs'))
@@ -147,6 +149,7 @@ def process(rows, archive, pdftext, dest):
                              'source_scale' if m[1]=='ipae' else 'dimensionless','design'])
                 counts['score_values']+=1
     report = dict(status='pending_evidence',rows=len(rows),targets=len(targets),models=len(models),
+                  supplement_text_available=bool(pdftext),
                   binding=dict(Counter(r['Binding'] or 'unknown' for r in rows)),
                   counts=dict(counts),unlinked_models=sorted(models-used),missing_cells=dict(missing),
                   targets_without_table_context=[i['input_id'] for i in settings if not i['table_1_candidates']],
@@ -155,29 +158,23 @@ def process(rows, archive, pdftext, dest):
     return report
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--cluster',action='store_true')
-    args = parser.parse_args()
-    if not args.cluster:
-        print(*KEY, 'preview only',S['estimated_bytes'],'bytes',*S['files'],sep='\n')
-        return
-    root = Path(os.environ.get('BINDER_DATA_ROOT',''))
-    mount = Path(os.environ.get('BINDER_MOUNT',''))
-    if not (sys.platform.startswith('linux') and root.is_absolute() and mount.is_absolute()
-            and mount.resolve()!=Path('/') and mount.is_mount() and mount.resolve() in (root.resolve(),*root.resolve().parents)
-            and root.is_dir() and os.access(root,os.W_OK) and shutil.disk_usage(root).free>512*1024**2):
-        sys.exit('Require writable Linux cluster root on BINDER_MOUNT and >512 MiB free')
-    if not all(shutil.which(c) for c in ['curl','pdftotext']):
-        sys.exit('Install curl and poppler-utils')
+def collect():
+    root = Path(os.environ.get('BINDER_DATA_ROOT') or DEFAULT_ROOT).expanduser().resolve()
     dest = root.joinpath(*KEY)
+    print(f'Collecting {KEY[0]} into {dest}', flush=True)
     raw = dest/'raw'
     raw.mkdir(parents=True,exist_ok=True)
     files = {}
     for name,meta in S['files'].items():
         fetch(raw/name,meta)
         files[Path(name).suffix]=raw/name
-    pdftext = subprocess.check_output(['pdftotext','-layout',str(files['.pdf']),'-']).decode()
+    if shutil.which('pdftotext'):
+        pdftext = subprocess.check_output(['pdftotext','-layout',str(files['.pdf']),'-']).decode()
+    elif (dest/'input/supplement.txt').is_file():
+        pdftext = (dest/'input/supplement.txt').read_text(encoding='utf8')
+    else:
+        print('Warning: PDF saved but table extraction skipped. Install poppler-utils and rerun.', file=sys.stderr)
+        pdftext = ''
     with files['.csv'].open(encoding='utf-8-sig',newline='') as f:
         rows = list(csv.DictReader(f))
     with zipfile.ZipFile(files['.zip']) as z:
@@ -187,6 +184,18 @@ def main():
     print(dest/'audit.json',report['counts'])
     if (len(rows),report['targets'],report['models'])!=(212,13,212) or not report['counts'].get('score_values'):
         sys.exit('Unexpected release or score schema, inspect audit and raw columns')
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Collect BindCraft into BINDER_DATA_ROOT or the project data/ directory.')
+    parser.add_argument('--test', action='store_true', help='run offline sample tests only')
+    parser.add_argument('--cluster', action='store_true', help=argparse.SUPPRESS)  # Old job scripts
+    if parser.parse_args().test:
+        sys.exit(subprocess.call([sys.executable, '-B', str(Path(__file__).with_name('test_collect.py'))]))
+    try:
+        collect()
+    except OSError as exc:
+        sys.exit(f'{KEY[0]}: {exc}')
 
 
 if __name__=='__main__':

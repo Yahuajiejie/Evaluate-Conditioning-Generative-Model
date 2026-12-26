@@ -6,22 +6,35 @@ Pacesa 等，[One-shot design of functional protein binders with BindCraft](http
 
 这批从头设计的蛋白结合子可用于考察送测候选的预测界面和实验标签。依据项目 discussion/gpt/method 的既有清点，正式 Supplementary Data 1 有 212 条、13 个 Target，Binding 为 1、0、空白的数量分别为 65、87、60。空白保留未知。没有全体轨迹、被淘汰序列或零产出任务的逐条清单，无法按表位计算生成成功率。现有索引只登记这一个待核验版本，尚未展开其他研究。
 
-## 在 Linux 集群运行
+## 在 Linux 云主机运行
 
-需要 Python 3.9+、curl、poppler-utils。仓库根目录执行，两个路径替换为实际已挂载目录和其中已有的可写目录。
+在仓库根目录直接运行，默认采集全部数据集。需要 Python 3.9+，联网下载使用 curl。建议安装 poppler-utils 以提取补充表。
 
 ```bash
 bash src/run_all.sh
-export BINDER_MOUNT=/mnt/research
-export BINDER_DATA_ROOT=/mnt/research/binders
-bash src/run_all.sh --cluster
 ```
 
-首行只预览。指定集群模式后共下载 23,085,453 字节，ZIP 展开上限 256 MiB，预留 512 MiB。限速、重试、续传，按项目已有 download_manifest.json 核对 SHA-256。若出版社返回 HTML，可在运行前设置 BINDCRAFT_ARCHIVE 为集群挂载目录下已有 bindcraft2025.zip 的绝对路径，按相同校验值读取三个成员。重跑复用原件、重建派生表，人工标注请另存。单独运行用 python3 -B src/pacesa_2025_bindcraft/collect.py --cluster。
+输出默认写入仓库下的 `data/`，自动创建所需目录。可选环境变量 `BINDER_DATA_ROOT` 支持普通可写目录，相对路径以启动命令时的工作目录为准。无需指定挂载点。
+
+```bash
+# 自定义输出位置
+BINDER_DATA_ROOT="$HOME/binders" bash src/run_all.sh
+
+# 只采集 BindCraft
+python3 -B src/pacesa_2025_bindcraft/collect.py
+
+# 本地只运行一个数据集的离线合成测试，默认选择首个数据集
+bash src/run_all.sh --test
+bash src/run_all.sh --test pacesa_2025_bindcraft
+```
+
+BindCraft 原件共 23,085,453 字节，ZIP 展开上限 256 MiB。脚本支持限速、重试和续传，按项目已有 download_manifest.json 核对 SHA-256。若出版社返回 HTML，可设置 `BINDCRAFT_ARCHIVE` 指向已有的 bindcraft2025.zip，按相同校验值读取三个成员。重跑复用原件、重建派生表，人工标注请另存。
+
+缺少 pdftotext 时会保留 PDF，复用已有提取文本或跳过表格提取并发出警告。查看 audit.json 的 supplement_text_available，安装 poppler-utils 后重跑可补齐文本。
 
 ## 核查顺序
 
-结果位于 `$BINDER_DATA_ROOT/pacesa_2025_bindcraft/nature_v3/`。
+默认结果位于 `data/pacesa_2025_bindcraft/nature_v3/`。
 
 1. 查看 audit.json 中的匹配分组、未归属模型、空值和标签计数。raw/ 留存 MOESM1、MOESM4 和 DesignModels v3。避免混入早期 SupplementaryTable1.csv。
 2. 核对 input/input.json 的页码和原文片段与 raw/ 中的 MOESM1 Supplementary Table 1。input/supplement.txt 保留完整排版文本。片段用靶点名和表头定位，可能漏行或跨行，故热点、链和长度未自动确认为事实。Data availability 的八个参考 PDB 编号仅作溯源，尚未取得实际运行输入坐标。config.json 记录论文方法阶段，逐次运行参数未知。
