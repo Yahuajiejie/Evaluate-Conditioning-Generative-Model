@@ -156,3 +156,4 @@ _build/
 discussion/
 refs/
 agents/
+version*.zip
