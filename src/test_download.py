@@ -51,6 +51,19 @@ class TestDownload(unittest.TestCase):
         self.assertEqual((self.root/'toy').read_bytes(),b'toy')
 
     @patch('download.subprocess.run')
+    def test_two_denied_urls_report_one_file(self, run):
+        run.return_value = subprocess.CompletedProcess([], 22, '403')
+        info = dict(self.meta, fallback_urls=['https://backup.invalid/toy'])
+        items = {'demo': dict(files={'toy.zip': info}, estimated_bytes=3)}
+        self.assertEqual(d.run(items, self.root, False), 1)
+        self.assertTrue(d.sys.stdout.getvalue().endswith(
+            f"\n{self.root/'demo/raw/toy.zip'}\n"
+            "  reason: HTTP 403 / curl 22；HTTP 403 / curl 22\n"
+            "  URL: 以下链接对应同一个文件，任选一个下载即可\n"
+            "    https://primary.invalid/toy\n"
+            "    https://backup.invalid/toy\n"))
+
+    @patch('download.subprocess.run')
     def test_continue_and_report(self, run):
         def curl(args, **kwargs):
             dest = Path(args[args.index('-o')+1])
@@ -61,6 +74,7 @@ class TestDownload(unittest.TestCase):
         self.assertEqual(d.run(items,self.root,False),1)
         self.assertIn('需手动下载',d.sys.stdout.getvalue())
         self.assertIn(str(self.root/'bad/raw/bad'), d.sys.stdout.getvalue())
+        self.assertIn('  URL:\n    https://primary.invalid/toy\n', d.sys.stdout.getvalue())
         self.assertTrue((self.root/'good/raw/good').exists())
         self.assertFalse((self.root/'bad/raw/bad').exists())
         (self.root/'bad/raw/bad').write_bytes(b'toy')

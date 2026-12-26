@@ -160,9 +160,12 @@ def run(items, root, check):
     if missing:
         print('缺失或校验失败清单' if check else '需手动下载或修复的文件')
         for path, info, why in missing:
-            print(f"\n{path}\n  {why}\n  {info.get('manual_url') or info['url']}")
-            for url in info.get('fallback_urls', []):
-                print(f'  {url}')
+            urls = [info.get('manual_url') or info['url'], *info.get('fallback_urls', [])]
+            print(f'\n{path}')
+            print(f'  reason: {why}')
+            print('  URL: 以下链接对应同一个文件，任选一个下载即可' if len(urls) > 1 else '  URL:')
+            for url in urls:
+                print(f'    {url}')
     return int(bool(missing))
 
 
