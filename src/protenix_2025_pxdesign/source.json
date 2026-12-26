@@ -1,0 +1,33 @@
+{
+  "source_slug": "protenix_2025_pxdesign",
+  "title": "PXDesign",
+  "work_id": "PXDesign-2025",
+  "release_id": "project_site",
+  "model": "PXDesign",
+  "publication_url": "https://protenix.github.io/pxdesign/technical_report.pdf",
+  "data_url": "https://protenix.github.io/pxdesign/",
+  "note": "仅作线索，项目已有清点显示序列表缺逐条评分与结构。",
+  "files": {
+    "designed_binders.csv.zip": {
+      "role": "公开设计序列",
+      "url": "https://protenix.github.io/pxdesign/assets/designed_binders.csv.zip",
+      "bytes": 7477,
+      "aliases": [
+        "pxdesign2025.zip"
+      ]
+    },
+    "technical_report.pdf": {
+      "role": "技术报告",
+      "url": "https://protenix.github.io/pxdesign/technical_report.pdf",
+      "bytes": 11988097
+    }
+  },
+  "license": null,
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "discovered",
+  "missing_evidence": [
+    "仅作线索，项目已有清点显示序列表缺逐条评分与结构。"
+  ],
+  "estimated_bytes": 11995574
+}

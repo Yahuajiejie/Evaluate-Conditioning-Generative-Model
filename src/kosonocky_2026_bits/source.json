@@ -1,0 +1,30 @@
+{
+  "source_slug": "kosonocky_2026_bits",
+  "title": "Data and code from \"Validation and analysis of 12,000 AI-driven CAR-T designs in the Bits to Binders competition\"",
+  "work_id": "10.5281/zenodo.20451404",
+  "author": "Kosonocky, Clayton",
+  "release_id": "zenodo_20451404",
+  "license": "cc-by-4.0",
+  "model": "多方法竞赛",
+  "publication_url": "https://zenodo.org/records/20451404",
+  "data_url": "https://zenodo.org/records/20451404",
+  "note": "选用含主数据包的 v2。竞赛提交记录及实验读数，未提交的候选和各队方法待核查。",
+  "files": {
+    "bits_to_binders_final_data_package.tar.gz": {
+      "role": "竞赛主包，内含分析代码，仅读取为原件",
+      "bytes": 20163447826,
+      "md5": "8d5f3ac4b4f3827fdc1efbb0c509ecd0",
+      "url": "https://zenodo.org/records/20451404/files/bits_to_binders_final_data_package.tar.gz?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/20451404/files/bits_to_binders_final_data_package.tar.gz/content"
+      ]
+    }
+  },
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "选用含主数据包的 v2。竞赛提交记录及实验读数，未提交的候选和各队方法待核查。"
+  ],
+  "estimated_bytes": 20163447826
+}

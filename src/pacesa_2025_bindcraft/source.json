@@ -17,22 +17,40 @@
   "owner": "codex",
   "files": {
     "zenodo_15277801_DesignModels.zip": {
-      "url": "https://zenodo.org/api/records/15277801/files/DesignModels.zip/content",
+      "url": "https://zenodo.org/records/15277801/files/DesignModels.zip?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15277801/files/DesignModels.zip/content"
+      ],
       "bytes": 14452967,
       "sha256": "47f15886ab3a698cd918a5d8621a0f1f8ca6036b2b7602940d31c3ca45e2a0a2",
-      "kind": "author_predicted_structures_latest"
+      "kind": "author_predicted_structures_latest",
+      "archive_member": "bindcraft2025/archives/zenodo_15277801_DesignModels.zip",
+      "aliases": [
+        "DesignModels.zip"
+      ],
+      "role": "送测设计预测模型"
     },
     "41586_2025_9429_MOESM1_ESM.pdf": {
-      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09429-6/MediaObjects/41586_2025_9429_MOESM1_ESM.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12507698.1/41586_2025_9429_MOESM1_ESM.pdf",
+      "fallback_urls": [
+        "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09429-6/MediaObjects/41586_2025_9429_MOESM1_ESM.pdf"
+      ],
       "bytes": 8349078,
       "sha256": "faf09b8749f1d1785ab46beb917ad4d44b122904e4678c3a748f8dd4a600b2cd",
-      "kind": "supplementary_information"
+      "kind": "supplementary_information",
+      "archive_member": "bindcraft2025/supplementary/41586_2025_9429_MOESM1_ESM.pdf",
+      "role": "补充方法与表位设置"
     },
     "41586_2025_9429_MOESM4_ESM.csv": {
-      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09429-6/MediaObjects/41586_2025_9429_MOESM4_ESM.csv",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12507698.1/41586_2025_9429_MOESM4_ESM.csv",
+      "fallback_urls": [
+        "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09429-6/MediaObjects/41586_2025_9429_MOESM4_ESM.csv"
+      ],
       "bytes": 283408,
       "sha256": "c87fd6cd0a54fe57d840938be07449394abbd55318494c8cc0292b6417c16b4f",
-      "kind": "supplementary_data_1"
+      "kind": "supplementary_data_1",
+      "archive_member": "bindcraft2025/supplementary/41586_2025_9429_MOESM4_ESM.csv",
+      "role": "逐设计评分和实验标签"
     }
   },
   "license": {
@@ -81,5 +99,6 @@
     "CbAgo": "6QZK",
     "HER2": "1N8Z",
     "SpCas9": "4ZT0"
-  }
+  },
+  "note": "正式补充表与 Zenodo v3 送测设计模型。筛选前的完整生成集未核实。"
 }

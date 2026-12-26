@@ -1,0 +1,61 @@
+{
+  "source_slug": "ipd_beta_pairing",
+  "title": "Improved protein binder design using β-pairing targeted RFdiffusion",
+  "work_id": "10.1038/s41467-025-67866-3",
+  "release_id": "ipd_2025",
+  "model": "RFdiffusion",
+  "publication_url": "https://doi.org/10.1038/s41467-025-67866-3",
+  "data_url": "https://www.nature.com/articles/s41467-025-67866-3#data-availability",
+  "note": "计算基准、送测集合和失败文库均公开，三者的关联关系待核对。",
+  "files": {
+    "41467_2025_67866_MOESM1_ESM.pdf": {
+      "role": "补充说明",
+      "bytes": 2421531,
+      "md5": "77d0168001263bc278dd007911564f3c",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12852815.1/41467_2025_67866_MOESM1_ESM.pdf"
+    },
+    "41467_2025_67866_MOESM4_ESM.xlsx": {
+      "role": "论文 Source Data",
+      "bytes": 35261244,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12852815.1/41467_2025_67866_MOESM4_ESM.xlsx"
+    },
+    "target_pdbs.zip": {
+      "role": "输入靶点",
+      "bytes": 164028,
+      "url": "https://files.ipd.uw.edu/pub/strand_pairing_binders_2025/target_pdbs.zip"
+    },
+    "in_silico_benchmark_outputs.zip": {
+      "role": "计算基准输出",
+      "bytes": 550823672,
+      "url": "https://files.ipd.uw.edu/pub/strand_pairing_binders_2025/in_silico_benchmark_outputs.zip"
+    },
+    "experimentally_tested_design_pdbs.zip": {
+      "role": "送测设计结构",
+      "bytes": 2287582029,
+      "url": "https://files.ipd.uw.edu/pub/strand_pairing_binders_2025/experimentally_tested_design_pdbs.zip"
+    },
+    "alk3_kit_failed_libraries.zip": {
+      "role": "失败文库，区别于逐候选阴性",
+      "bytes": 3096790,
+      "url": "https://files.ipd.uw.edu/pub/strand_pairing_binders_2025/alk3_kit_failed_libraries.zip"
+    },
+    "interface_tensors.zip": {
+      "role": "界面记录",
+      "bytes": 31359,
+      "url": "https://files.ipd.uw.edu/pub/strand_pairing_binders_2025/interface_tensors.zip"
+    },
+    "facs_data.zip": {
+      "role": "流式分选数据",
+      "bytes": 211577612,
+      "url": "https://files.ipd.uw.edu/pub/strand_pairing_binders_2025/facs_data.zip"
+    }
+  },
+  "license": null,
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "计算基准、送测集合和失败文库均公开，三者的关联关系待核对。"
+  ],
+  "estimated_bytes": 3090958265
+}

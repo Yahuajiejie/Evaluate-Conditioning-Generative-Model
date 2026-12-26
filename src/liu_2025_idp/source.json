@@ -1,0 +1,36 @@
+{
+  "source_slug": "liu_2025_idp",
+  "title": "The IDP/IDR designs designed by RFdiffusion",
+  "work_id": "10.5281/zenodo.16163643",
+  "author": "Liu, Caixuan",
+  "release_id": "zenodo_16163643",
+  "license": "cc-by-4.0",
+  "model": "RFdiffusion",
+  "publication_url": "https://doi.org/10.1038/s41586-025-09248-9",
+  "data_url": "https://zenodo.org/records/16163643",
+  "note": "无序靶点应用。设计模型与论文补充表配套，逐候选覆盖待核对。",
+  "files": {
+    "Design pdb.zip": {
+      "role": "公开设计模型",
+      "bytes": 401019,
+      "md5": "e36905aa9e5c37973eca6dbaa6e6b496",
+      "url": "https://zenodo.org/records/16163643/files/Design%20pdb.zip?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/16163643/files/Design%20pdb.zip/content"
+      ]
+    },
+    "41586_2025_9248_MOESM1_ESM.pdf": {
+      "role": "补充说明和序列表",
+      "bytes": 906641,
+      "md5": "16ebfff4a3caaf374082c126db377ab2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12367549.1/41586_2025_9248_MOESM1_ESM.pdf"
+    }
+  },
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "无序靶点应用。设计模型与论文补充表配套，逐候选覆盖待核对。"
+  ],
+  "estimated_bytes": 1307660
+}

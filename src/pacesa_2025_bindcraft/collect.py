@@ -6,7 +6,8 @@ from pathlib import Path
 S = json.loads(Path(__file__).with_name('source.json').read_text())
 AA = dict(zip("ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL".split(), "ARNDCQEGHILKMFPSTWYV"))
 KEY = [S['source_slug'], S['release_id']]
-DEFAULT_ROOT = Path(__file__).resolve().parents[2] / 'data'
+PROJECT = Path(__file__).resolve().parents[2]
+DEFAULT_ROOT = PROJECT / 'data'
 
 
 def norm(s):
@@ -17,6 +18,17 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
 
 
+def staged_archive():
+    configured = os.environ.get('BINDCRAFT_ARCHIVE')
+    if configured:
+        return Path(configured).expanduser().resolve(strict=True)
+    for path in (PROJECT/'bindcraft2025.zip',
+                 PROJECT/'discussion/background/261111_binder_design_opt/bindcraft2025.zip'):
+        if path.is_file():
+            return path
+    return None
+
+
 def fetch(path, meta):
     def valid(f):
         return f.stat().st_size == meta['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest() == meta['sha256']
@@ -25,11 +37,11 @@ def fetch(path, meta):
             raise ValueError(f'Invalid existing file {path}')
         return
     part = path.with_suffix('.part')
-    staged = os.environ.get('BINDCRAFT_ARCHIVE')
+    staged = staged_archive()
     if staged:
-        source = Path(staged).resolve(strict=True)
+        print(f'Importing {path.name} from {staged}', flush=True)
         folder = 'archives' if path.suffix=='.zip' else 'supplementary'
-        with zipfile.ZipFile(source) as z:
+        with zipfile.ZipFile(staged) as z:
             member = z.getinfo(f'bindcraft2025/{folder}/{path.name}')
             if member.file_size != meta['bytes']:
                 raise ValueError(member.filename)
@@ -39,17 +51,32 @@ def fetch(path, meta):
         part.replace(path)
         return
     if not shutil.which('curl'):
-        sys.exit(f'Missing curl for downloading {path.name}. Install curl or set BINDCRAFT_ARCHIVE.')
-    for resume in [True, False]:
-        args = ['curl','-q','-fLsS','--proto','=https','--retry','4','--limit-rate','3M',
-                '--max-filesize',str(meta['bytes']),'-o',str(part)]
-        if resume and part.exists() and part.stat().st_size < meta['bytes']:
-            args += ['-C','-']
-        result = subprocess.run(args+[meta['url']])
-        if not result.returncode and valid(part):
-            part.replace(path)
-            return
-    raise ValueError(f'Download or checksum failed: {path}')
+        raise OSError('Missing curl. Install curl or set BINDCRAFT_ARCHIVE.')
+    if part.is_file() and valid(part):
+        part.replace(path)
+        return
+    resume = part.is_file() and 0 < part.stat().st_size < meta['bytes']
+    for url in [meta['url'], *meta.get('fallback_urls', [])]:
+        print(f'Downloading {path.name} from {url}', flush=True)
+        while True:
+            args = ['curl','-q','-fLsS','--proto','=https','--retry','2','--limit-rate','3M',
+                    '--connect-timeout','15','--max-time','180','--write-out','%{http_code}',
+                    '--max-filesize',str(meta['bytes']),'-o',str(part)]
+            if resume:
+                args += ['-C','-']
+            result = subprocess.run(args+[url], stdout=subprocess.PIPE, text=True)
+            if not result.returncode and part.is_file() and valid(part):
+                part.replace(path)
+                return
+            reason = f'curl {result.returncode}' if result.returncode else 'size or SHA-256 mismatch'
+            print(f'{path.name}: HTTP {result.stdout.strip()} ({reason}) at {url}', file=sys.stderr)
+            # Retry the same endpoint only when the partial copy or a range request failed.
+            if resume and (result.returncode in (0, 33) or result.stdout.strip() == '416'):
+                resume = False
+                continue
+            resume = False
+            break
+    raise ValueError(f'No verified download for {path.name}')
 
 
 def chains(data):
@@ -165,9 +192,19 @@ def collect():
     raw = dest/'raw'
     raw.mkdir(parents=True,exist_ok=True)
     files = {}
+    failures = []
     for name,meta in S['files'].items():
-        fetch(raw/name,meta)
+        try:
+            fetch(raw/name,meta)
+        except (ValueError, OSError, KeyError, zipfile.BadZipFile) as exc:
+            failures.append(f'{name}: {exc}')
+            continue
         files[Path(name).suffix]=raw/name
+    if failures:
+        sys.exit('\n'.join(failures + [
+            f'Kept {len(files)} verified files in {raw}. Rerun to fill missing files.',
+            f'Offline option: place the project bindcraft2025.zip in {PROJECT} or set BINDCRAFT_ARCHIVE.'
+        ]))
     if shutil.which('pdftotext'):
         pdftext = subprocess.check_output(['pdftotext','-layout',str(files['.pdf']),'-']).decode()
     elif (dest/'input/supplement.txt').is_file():

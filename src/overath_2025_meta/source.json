@@ -1,0 +1,75 @@
+{
+  "source_slug": "overath_2025_meta",
+  "title": "Dataset for: Predicting Experimental Success in De Novo Binder Design: A Meta-Analysis of 3,766 Experimentally Characterised Binders",
+  "work_id": "10.5281/zenodo.15722219",
+  "author": "Overath, Max Daniel",
+  "release_id": "zenodo_15722219",
+  "license": "cc-by-4.0",
+  "model": "多来源汇编",
+  "publication_url": "https://zenodo.org/records/15722219",
+  "data_url": "https://zenodo.org/records/15722219",
+  "note": "只作原研究追溯与实验标签补充，不能独立计数。复预测包与原始设计分开。",
+  "files": {
+    "AF3_outputs.tar.zstd": {
+      "role": "复预测结果",
+      "bytes": 2028685269,
+      "md5": "6430cbacd4ea54191e71583db5faa90d",
+      "url": "https://zenodo.org/records/15722219/files/AF3_outputs.tar.zstd?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15722219/files/AF3_outputs.tar.zstd/content"
+      ]
+    },
+    "Boltz1_outputs.tar.zstd": {
+      "role": "复预测结果",
+      "bytes": 3840777131,
+      "md5": "55478634159352ecf9f7d2dfb32144e8",
+      "url": "https://zenodo.org/records/15722219/files/Boltz1_outputs.tar.zstd?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15722219/files/Boltz1_outputs.tar.zstd/content"
+      ]
+    },
+    "final_dataset.csv": {
+      "role": "汇总表及原始文献索引",
+      "bytes": 81981455,
+      "md5": "3a69ee9b0fecf53924a8c6479bac146e",
+      "url": "https://zenodo.org/records/15722219/files/final_dataset.csv?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15722219/files/final_dataset.csv/content"
+      ]
+    },
+    "ColabFold_outputs.tar.zstd": {
+      "role": "复预测结果",
+      "bytes": 2878218241,
+      "md5": "402f362c10b5d53d2e91b41b82d7d067",
+      "url": "https://zenodo.org/records/15722219/files/ColabFold_outputs.tar.zstd?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15722219/files/ColabFold_outputs.tar.zstd/content"
+      ]
+    },
+    "AF2_initial_guess_outputs.tar.zstd": {
+      "role": "复预测结果",
+      "bytes": 256576929,
+      "md5": "d5af7a8dc87f614f88b24a629c351c6b",
+      "url": "https://zenodo.org/records/15722219/files/AF2_initial_guess_outputs.tar.zstd?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15722219/files/AF2_initial_guess_outputs.tar.zstd/content"
+      ]
+    },
+    "input_pdbs.tar.zst": {
+      "role": "汇编所用输入坐标，未必是原设计输入",
+      "bytes": 244438677,
+      "md5": "18a1e6c7ed2460a96011b3860143c3dc",
+      "url": "https://zenodo.org/records/15722219/files/input_pdbs.tar.zst?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15722219/files/input_pdbs.tar.zst/content"
+      ]
+    }
+  },
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "只作原研究追溯与实验标签补充，不能独立计数。复预测包与原始设计分开。"
+  ],
+  "estimated_bytes": 9330677702
+}

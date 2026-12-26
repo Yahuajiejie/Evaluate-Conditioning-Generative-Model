@@ -1,0 +1,30 @@
+{
+  "source_slug": "lee_2026_proteinsketch",
+  "title": "ProteinSketch: binder design results",
+  "work_id": "10.5281/zenodo.20805442",
+  "author": "Lee, Junyup",
+  "release_id": "zenodo_20805442",
+  "license": "cc-by-4.0",
+  "model": "ProteinSketch",
+  "publication_url": "https://doi.org/10.64898/2026.07.19.739460",
+  "data_url": "https://zenodo.org/records/20805442",
+  "note": "应用案例，公开样例的生成方法、原始输入及筛选范围待核对。",
+  "files": {
+    "Deposit.zip": {
+      "role": "作者提交的结合子设计示例",
+      "bytes": 260318841,
+      "md5": "ceb6f0bfa7f797da7250e4eb555a728e",
+      "url": "https://zenodo.org/records/20805442/files/Deposit.zip?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/20805442/files/Deposit.zip/content"
+      ]
+    }
+  },
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "应用案例，公开样例的生成方法、原始输入及筛选范围待核对。"
+  ],
+  "estimated_bytes": 260318841
+}

@@ -1,0 +1,30 @@
+{
+  "source_slug": "jendrusch_2025_alphadesign",
+  "title": "Underlying data for \"AlphaDesign: A de novo protein design framework based on AlphaFold\"",
+  "work_id": "10.5281/zenodo.15208893",
+  "author": "Jendrusch, Michael",
+  "release_id": "zenodo_15208893",
+  "license": "cc-by-4.0",
+  "model": "AlphaDesign",
+  "publication_url": "https://zenodo.org/records/15208893",
+  "data_url": "https://zenodo.org/records/15208893",
+  "note": "混合任务包，仅蛋白结合子部分可能适用。排除代码及分子动力学分析包。",
+  "files": {
+    "designs.tar.gz": {
+      "role": "公开设计结构、序列及相关结果",
+      "bytes": 175810949,
+      "md5": "f2bbcdaf97c147fdda2a140f228d8a84",
+      "url": "https://zenodo.org/records/15208893/files/designs.tar.gz?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/15208893/files/designs.tar.gz/content"
+      ]
+    }
+  },
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "混合任务包，仅蛋白结合子部分可能适用。排除代码及分子动力学分析包。"
+  ],
+  "estimated_bytes": 175810949
+}

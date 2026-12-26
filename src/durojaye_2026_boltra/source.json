@@ -1,0 +1,30 @@
+{
+  "source_slug": "durojaye_2026_boltra",
+  "title": "BOLTRA functional pilot dataset: seven-mode biomolecular design and post-design analysis",
+  "work_id": "10.5281/zenodo.22872771",
+  "author": "Durojaye, Olanrewaju Ayodeji",
+  "release_id": "zenodo_22872771",
+  "license": "cc-by-4.0",
+  "model": "BoltzGen",
+  "publication_url": "https://zenodo.org/records/22872771",
+  "data_url": "https://zenodo.org/records/22872771",
+  "note": "七种任务混合。蛋白结合子试验保留 20 个生成结果，其中 1 个缺汇总分析行。仅有计算结果。",
+  "files": {
+    "BOLTRA-v1.0.0-Pilot-Data.zip": {
+      "role": "整包，含输入、候选及筛选记录",
+      "bytes": 65735065,
+      "md5": "2b8a143536d8160522d54f08c8da21bb",
+      "url": "https://zenodo.org/records/22872771/files/BOLTRA-v1.0.0-Pilot-Data.zip?download=1",
+      "fallback_urls": [
+        "https://zenodo.org/api/records/22872771/files/BOLTRA-v1.0.0-Pilot-Data.zip/content"
+      ]
+    }
+  },
+  "checked_at": "2026-12-26",
+  "owner": "codex",
+  "status": "pending_evidence",
+  "missing_evidence": [
+    "七种任务混合。蛋白结合子试验保留 20 个生成结果，其中 1 个缺汇总分析行。仅有计算结果。"
+  ],
+  "estimated_bytes": 65735065
+}

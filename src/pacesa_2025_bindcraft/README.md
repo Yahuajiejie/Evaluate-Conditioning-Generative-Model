@@ -4,35 +4,17 @@ Pacesa 等，[One-shot design of functional protein binders with BindCraft](http
 
 ## 样例能回答什么
 
-这批从头设计的蛋白结合子可用于考察送测候选的预测界面和实验标签。依据项目 discussion/gpt/method 的既有清点，正式 Supplementary Data 1 有 212 条、13 个 Target，Binding 为 1、0、空白的数量分别为 65、87、60。空白保留未知。没有全体轨迹、被淘汰序列或零产出任务的逐条清单，无法按表位计算生成成功率。现有索引只登记这一个待核验版本，尚未展开其他研究。
+这批从头设计的蛋白结合子可用于考察送测候选的预测界面和实验标签。依据项目 discussion/gpt/method 的既有清点，正式 Supplementary Data 1 有 212 条、13 个 Target，Binding 为 1、0、空白的数量分别为 65、87、60。空白保留未知。没有全体轨迹、被淘汰序列或零产出任务的逐条清单，无法按表位计算生成成功率。
 
-## 在 Linux 云主机运行
+## 只获取原件
 
-在仓库根目录直接运行，默认采集全部数据集。需要 Python 3.9+，联网下载使用 curl。建议安装 poppler-utils 以提取补充表。
+在仓库根目录运行 `bash src/run_all.sh --only pacesa_2025_bindcraft`。默认位置为 `src/pacesa_2025_bindcraft/raw/`。三个文件共 23,085,453 字节，按项目已有 download_manifest.json 的 SHA-256 核验。网页版 Zenodo 直接下载的 `DesignModels.zip` 也能识别，须为 v3。
 
-```bash
-bash src/run_all.sh
-```
+也可以先将已有的 `bindcraft2025.zip` 放入上述 raw 目录，再运行同一命令。只复制归档内的 v3 结构原包、MOESM1 和 MOESM4，保留它们各自的原始格式。也支持 `BINDCRAFT_ARCHIVE` 指定外层包路径、仓库根目录下的同名包或项目 discussion 中原有的位置。旧版脚本已下载的三个原件可以直接放入新 raw 目录。
 
-输出默认写入仓库下的 `data/`，自动创建所需目录。可选环境变量 `BINDER_DATA_ROOT` 支持普通可写目录，相对路径以启动命令时的工作目录为准。无需指定挂载点。
+## 之前的解析样例（暂停）
 
-```bash
-# 自定义输出位置
-BINDER_DATA_ROOT="$HOME/binders" bash src/run_all.sh
-
-# 只采集 BindCraft
-python3 -B src/pacesa_2025_bindcraft/collect.py
-
-# 本地只运行一个数据集的离线合成测试，默认选择首个数据集
-bash src/run_all.sh --test
-bash src/run_all.sh --test pacesa_2025_bindcraft
-```
-
-BindCraft 原件共 23,085,453 字节，ZIP 展开上限 256 MiB。脚本支持限速、重试和续传，按项目已有 download_manifest.json 核对 SHA-256。若出版社返回 HTML，可设置 `BINDCRAFT_ARCHIVE` 指向已有的 bindcraft2025.zip，按相同校验值读取三个成员。重跑复用原件、重建派生表，人工标注请另存。
-
-缺少 pdftotext 时会保留 PDF，复用已有提取文本或跳过表格提取并发出警告。查看 audit.json 的 supplement_text_available，安装 poppler-utils 后重跑可补齐文本。
-
-## 核查顺序
+总入口不会调用 collect.py。以下内容仅说明之前的样例，待原件收齐后再讨论。
 
 默认结果位于 `data/pacesa_2025_bindcraft/nature_v3/`。
 
